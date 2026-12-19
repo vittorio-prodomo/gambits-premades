@@ -142,6 +142,7 @@ export function registerHooks() {
     });
 
     Hooks.on("dnd5e.rollSavingThrow", async (rolls, data) => {
+        if (rolls?.[0]?.options?.requestRollMode === "blindroll") return; // FORK (queue T264): the GM alone may see this result — no offers
         let actor = data.subject;
         let abilityId = data.ability;
         if (game.gpsSettings.poetryInMiseryEnabled) await executeWorkflow({ workflowItem: "poetryInMisery", workflowData: { actor: actor, roll: rolls[0], abilityId: abilityId }, workflowType: "save", workflowCombat: false });
@@ -149,6 +150,7 @@ export function registerHooks() {
     });
 
     Hooks.on("dnd5e.rollAbilityCheck", async (rolls, data) => {
+        if (rolls?.[0]?.options?.requestRollMode === "blindroll") return; // FORK (queue T264): the GM alone may see this result — no offers
         let actor = data.subject;
         let abilityId = data.ability;
         if (game.gpsSettings.poetryInMiseryEnabled) await executeWorkflow({ workflowItem: "poetryInMisery", workflowData: { actor: actor, roll: rolls[0], abilityId: abilityId }, workflowType: "ability", workflowCombat: false });
@@ -156,6 +158,7 @@ export function registerHooks() {
     });
 
     Hooks.on("dnd5e.rollSkillV2", async (rolls, data) => {
+        if (rolls?.[0]?.options?.requestRollMode === "blindroll") return; // FORK (queue T264): the GM alone may see this result — no offers
         let actor = data.subject;
         let abilityId = data.skill;
         if (game.gpsSettings.poetryInMiseryEnabled) await executeWorkflow({ workflowItem: "poetryInMisery", workflowData: { actor: actor, roll: rolls[0], abilityId: abilityId }, workflowType: "skill", workflowCombat: false });
